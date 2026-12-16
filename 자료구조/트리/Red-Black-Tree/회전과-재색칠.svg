@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="rbt-title rbt-desc">
+  <title id="rbt-title">Red-Black Tree insertion and balancing</title>
+  <desc id="rbt-desc">Four stages show inserting keys 10, 20, and 30, the red-red violation, then a left rotation and recoloring that produces a balanced tree.</desc>
+  <defs>
+    <marker id="rbt-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
+      .title { font-size: 28px; font-weight: 750; fill: #0f172a; }
+      .subtitle { font-size: 15px; fill: #64748b; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .step { font-size: 12px; font-weight: 750; letter-spacing: .08em; fill: #2563eb; }
+      .heading { font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .note { font-size: 13px; font-weight: 650; fill: #334155; }
+      .small { font-size: 12px; fill: #64748b; }
+      .edge { stroke: #64748b; stroke-width: 2.5; fill: none; }
+      .black-node { fill: #0f172a; stroke: #020617; stroke-width: 2; }
+      .red-node { fill: #dc2626; stroke: #991b1b; stroke-width: 2; }
+      .node-key { font-size: 14px; font-weight: 750; fill: #ffffff; text-anchor: middle; }
+      .node-color { font-size: 8px; font-weight: 700; fill: #ffffff; text-anchor: middle; letter-spacing: .05em; }
+      .arrow { stroke: #64748b; stroke-width: 2; marker-end: url(#rbt-arrow); }
+      @keyframes focus {
+        0%, 6%, 30%, 100% { stroke: #cbd5e1; stroke-width: 2; }
+        10%, 24% { stroke: #2563eb; stroke-width: 4; }
+      }
+      .focus-1 { animation: focus 4s ease 0s 1 both; }
+      .focus-2 { animation: focus 4s ease 1s 1 both; }
+      .focus-3 { animation: focus 4s ease 2s 1 both; }
+      .focus-4 { animation: focus 4s ease 3s 1 both; }
+      @media (prefers-reduced-motion: reduce) {
+        .focus-1, .focus-2, .focus-3, .focus-4 { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="640" rx="20" fill="#f8fafc"/>
+  <text class="font title" x="600" y="48" text-anchor="middle">Red-Black Tree · 삽입과 균형 복구</text>
+  <text class="font subtitle" x="600" y="77" text-anchor="middle">10, 20, 30을 넣으며 생기는 RED 연속 위반을 회전과 색 변경으로 복구합니다</text>
+
+  <!-- Sequence arrows sit between panels; all four semantic states stay visible. -->
+  <path class="arrow" d="M294 344 H316"/>
+  <path class="arrow" d="M586 344 H608"/>
+  <path class="arrow" d="M878 344 H900"/>
+
+  <g class="font">
+    <rect class="panel focus-1" x="30" y="112" width="260" height="450" rx="14"/>
+    <text class="step" x="50" y="146">01 · FIRST INSERT</text>
+    <text class="heading" x="50" y="176">키 10 삽입</text>
+    <circle class="black-node" cx="160" cy="318" r="30"/>
+    <text class="node-key" x="160" y="316"><tspan x="160">10</tspan><tspan class="node-color" x="160" dy="12">BLACK</tspan></text>
+    <text class="note" x="50" y="478">루트는 BLACK</text>
+    <text class="small" x="50" y="502">첫 노드는 루트가 됩니다</text>
+    <text class="small" x="50" y="532">정렬 순서: 10</text>
+  </g>
+
+  <g class="font">
+    <rect class="panel focus-2" x="322" y="112" width="260" height="450" rx="14"/>
+    <text class="step" x="342" y="146">02 · INSERT 20</text>
+    <text class="heading" x="342" y="176">키 20 삽입</text>
+    <path class="edge" d="M424 316 L474 371"/>
+    <circle class="black-node" cx="414" cy="300" r="30"/>
+    <text class="node-key" x="414" y="298"><tspan x="414">10</tspan><tspan class="node-color" x="414" dy="12">BLACK</tspan></text>
+    <circle class="red-node" cx="486" cy="390" r="30"/>
+    <text class="node-key" x="486" y="388"><tspan x="486">20</tspan><tspan class="node-color" x="486" dy="12">RED</tspan></text>
+    <text class="note" x="342" y="478">새 노드를 RED로 삽입</text>
+    <text class="small" x="342" y="502">10의 오른쪽에 20이 놓입니다</text>
+    <text class="small" x="342" y="532">정렬 순서: 10, 20</text>
+  </g>
+
+  <g class="font">
+    <rect class="panel focus-3" x="614" y="112" width="260" height="450" rx="14"/>
+    <text class="step" x="634" y="146">03 · RED-RED CASE</text>
+    <text class="heading" x="634" y="176">키 30 삽입</text>
+    <path class="edge" d="M696 270 L738 326 M762 362 L804 416"/>
+    <circle class="black-node" cx="684" cy="250" r="30"/>
+    <text class="node-key" x="684" y="248"><tspan x="684">10</tspan><tspan class="node-color" x="684" dy="12">BLACK</tspan></text>
+    <circle class="red-node" cx="750" cy="344" r="30"/>
+    <text class="node-key" x="750" y="342"><tspan x="750">20</tspan><tspan class="node-color" x="750" dy="12">RED</tspan></text>
+    <circle class="red-node" cx="816" cy="436" r="30"/>
+    <text class="node-key" x="816" y="434"><tspan x="816">30</tspan><tspan class="node-color" x="816" dy="12">RED</tspan></text>
+    <text class="note" x="634" y="508">RED 부모와 RED 자식</text>
+    <text class="small" x="634" y="532">연속 규칙 위반</text>
+  </g>
+
+  <g class="font">
+    <rect class="panel focus-4" x="906" y="112" width="260" height="450" rx="14"/>
+    <text class="step" x="926" y="146">04 · ROTATE + RECOLOR</text>
+    <text class="heading" x="926" y="176">회전과 색 변경</text>
+    <path class="edge" d="M1038 278 L998 345 M1058 278 L1098 345"/>
+    <circle class="black-node" cx="1048" cy="250" r="30"/>
+    <text class="node-key" x="1048" y="248"><tspan x="1048">20</tspan><tspan class="node-color" x="1048" dy="12">BLACK</tspan></text>
+    <circle class="red-node" cx="984" cy="370" r="30"/>
+    <text class="node-key" x="984" y="368"><tspan x="984">10</tspan><tspan class="node-color" x="984" dy="12">RED</tspan></text>
+    <circle class="red-node" cx="1112" cy="370" r="30"/>
+    <text class="node-key" x="1112" y="368"><tspan x="1112">30</tspan><tspan class="node-color" x="1112" dy="12">RED</tspan></text>
+    <text class="note" x="926" y="478">균형 규칙 복구</text>
+    <text class="small" x="926" y="502">키·값은 유지, 연결만 변경</text>
+    <text class="small" x="926" y="532">중위 순서: 10, 20, 30</text>
+  </g>
+
+  <text class="font small" x="600" y="600" text-anchor="middle">애니메이션은 단계를 순서대로 강조합니다 · 모션 줄이기 설정에서는 정지된 전체 과정을 보여줍니다</text>
+</svg>
