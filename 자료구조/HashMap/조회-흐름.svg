@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1080" viewBox="0 0 1100 1080" role="img" aria-labelledby="title desc">
+  <title id="title">HashMap.get(key) lookup flow</title>
+  <desc id="desc">The key hash code is spread with XOR, masked to a bucket index, then the bucket candidates are checked before returning the value.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; }
+      .title { font-size: 30px; font-weight: 750; fill: #0f172a; }
+      .subtitle { font-size: 16px; fill: #64748b; }
+      .step { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: #2563eb; }
+      .heading { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; font-weight: 600; fill: #1d4ed8; }
+      .note { font-size: 14px; fill: #475569; }
+      .small { font-size: 13px; fill: #64748b; }
+      .arrow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .branch { fill: none; stroke: #64748b; stroke-width: 2.2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1100" height="1080" rx="24" fill="#f8fafc"/>
+  <text class="font title" x="550" y="54" text-anchor="middle">HashMap.get(key) 조회 흐름</text>
+  <text class="font subtitle" x="550" y="82" text-anchor="middle">해시 계산과 키 동등성 비교는 서로 다른 단계입니다</text>
+
+  <g filter="url(#shadow)">
+    <rect x="250" y="112" width="600" height="104" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="250" y="112" width="8" height="104" rx="4" fill="#3b82f6"/>
+    <text class="font step" x="280" y="139">01 · KEY HASH</text>
+    <text class="font heading" x="280" y="165">키 객체의 해시값을 얻음</text>
+    <text class="font code" x="280" y="194">h = key.hashCode()</text>
+  </g>
+
+  <path class="arrow" d="M550 216 L550 245"/>
+
+  <g filter="url(#shadow)">
+    <rect x="250" y="254" width="600" height="126" rx="16" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="250" y="254" width="8" height="126" rx="4" fill="#2563eb"/>
+    <text class="font step" x="280" y="282">02 · SPREAD BITS</text>
+    <text class="font heading" x="280" y="309">상위 비트 일부를 하위로 섞음</text>
+    <text class="font code" x="280" y="340">spreadHash = h ^ (h &gt;&gt;&gt; 16)</text>
+    <text class="font note" x="280" y="364">^ 는 XOR · 특정한 하위 비트 충돌 패턴을 완화</text>
+  </g>
+
+  <path class="arrow" d="M550 380 L550 409"/>
+
+  <g filter="url(#shadow)">
+    <rect x="250" y="418" width="600" height="144" rx="16" fill="#ecfdf5" stroke="#86efac"/>
+    <rect x="250" y="418" width="8" height="144" rx="4" fill="#10b981"/>
+    <text class="font step" x="280" y="446" fill="#047857">03 · BUCKET INDEX</text>
+    <text class="font heading" x="280" y="474">용량 마스크로 배열 인덱스를 계산</text>
+    <text class="font code" x="280" y="508" fill="#047857">index = spreadHash &amp; (capacity - 1)</text>
+    <text class="font note" x="280" y="536">capacity = 2^k 이면 하위 k비트를 남겨 0..capacity-1 생성</text>
+  </g>
+
+  <path class="arrow" d="M550 562 L550 591"/>
+
+  <g filter="url(#shadow)">
+    <rect x="250" y="600" width="600" height="96" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="250" y="600" width="8" height="96" rx="4" fill="#8b5cf6"/>
+    <text class="font step" x="280" y="627" fill="#7c3aed">04 · SELECT BUCKET</text>
+    <text class="font heading" x="280" y="656">해당 배열 위치의 버킷을 선택</text>
+    <text class="font code" x="280" y="681" fill="#7c3aed">bucket = table[index]</text>
+  </g>
+
+  <path class="arrow" d="M550 696 L550 725"/>
+
+  <g filter="url(#shadow)">
+    <rect x="190" y="734" width="720" height="126" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+    <rect x="190" y="734" width="8" height="126" rx="4" fill="#f97316"/>
+    <text class="font step" x="220" y="762" fill="#c2410c">05 · SEARCH CANDIDATES</text>
+    <text class="font heading" x="220" y="790">버킷 안에서 후보 엔트리를 탐색</text>
+    <text class="font note" x="220" y="817">저장된 해시값을 먼저 비교하고, 같을 때 참조 동일성 또는 key.equals(storedKey)를 확인</text>
+    <text class="font small" x="220" y="842">버킷이 리스트면 순회하고, 트리화된 버킷이면 트리에서 탐색</text>
+  </g>
+
+  <path class="arrow" d="M550 860 L550 889"/>
+
+  <polygon points="550,894 670,950 550,1006 430,950" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2" filter="url(#shadow)"/>
+  <text class="font heading" x="550" y="946" text-anchor="middle" font-size="16">키가 같은가?</text>
+  <text class="font small" x="550" y="968" text-anchor="middle">== 또는 equals</text>
+
+  <path class="branch" d="M454 975 C410 1002 340 1005 300 1020"/>
+  <path class="branch" d="M646 975 C690 1002 760 1005 800 1020"/>
+  <text class="font small" x="354" y="1004" text-anchor="middle" fill="#15803d">일치</text>
+  <text class="font small" x="746" y="1004" text-anchor="middle" fill="#b45309">불일치</text>
+
+  <rect x="80" y="1020" width="390" height="48" rx="12" fill="#dcfce7" stroke="#86efac"/>
+  <text class="font heading" x="275" y="1050" text-anchor="middle" font-size="16" fill="#166534">일치 엔트리의 value 반환</text>
+  <rect x="630" y="1020" width="390" height="48" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="font heading" x="825" y="1050" text-anchor="middle" font-size="16" fill="#475569">다음 후보 탐색 · 없으면 null</text>
+</svg>
