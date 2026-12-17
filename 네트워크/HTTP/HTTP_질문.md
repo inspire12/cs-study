@@ -6,6 +6,7 @@
 
 - 상태: 구간별 버전 구분 확인, 연결 독립성 재설명 대기
 - 학습자는 Nginx 앞단은 HTTP/3, Spring 쪽은 HTTP/1.1을 쓸 수 있다고 설명함. Nginx가 두 연결의 종단으로 동작함을 보충 설명함. 브라우저의 QUIC 연결을 재사용할 때 Nginx가 다른 Tomcat TCP 연결로 다음 요청을 보낼 수 있는지 이유와 함께 재확인한다.
+- 추가 질문: Nginx와 Spring 사이도 HTTP/3를 쓸 수 있을까? 표준 Nginx는 브라우저의 HTTP/3 요청을 받을 수 있지만 [proxy_http_version](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_http_version)은 1.0, 1.1, 2만 지원한다. 두 구간 모두 HTTP/3를 지원하는 구성에서도 QUIC 연결은 각각 독립적이다.
 - 질문: 브라우저 개발자 도구에 h3가 표시되는데 같은 요청을 받은 Spring 서버의 로그에는 HTTP/1.1이 찍혔다. 중간에 Nginx가 있다면 두 기록이 동시에 맞을 수 있는 이유는 무엇일까?
 - 근거: [RFC 9110 §3.7](https://www.rfc-editor.org/rfc/rfc9110#section-3.7), [Nginx proxy_http_version](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_http_version)
 
