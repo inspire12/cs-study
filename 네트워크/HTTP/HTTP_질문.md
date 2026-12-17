@@ -22,5 +22,7 @@
 - 정확히 이해한 점: HTTP/2에서 HTTP 계층 스트림과 TCP 계층을 구분하고 HTTP/3가 UDP 위 QUIC을 사용한다는 점.
 - 교정할 점: HTTP/2도 수신 중 처리할 수 있다. TCP의 누락된 바이트 이후 전달 대기가 핵심이다. QUIC은 패킷이 아니라 스트림별 바이트 순서를 보장하며 패킷 하나에 여러 스트림의 프레임이 포함될 수 있다. 순서 보장·손실 복구·혼잡 제어와 TLS 통합은 QUIC의 역할이다.
 - 재확인 질문: 같은 연결에서 A2만 유실되었고 B2와 B3가 도착했다. HTTP/2와 HTTP/3에서 B2와 B3를 상위 계층에 전달할 수 있는지, 순서 보장 범위와 함께 설명하기.
+- 추가 질문: 패킷 단위와 스트림 단위의 차이는 무엇인가? HOL Blocking이 발생하면 이미지가 보이지 않는 상태인가?
+- 보충 설명: 패킷은 실제 전송 묶음, 스트림은 논리적인 바이트 흐름이다. QUIC의 STREAM 프레임은 Stream ID와 Offset으로 데이터를 관리한다. HOL Blocking은 다음 바이트 전달 지연이지 화면 표시 자체가 아니다. 이미지 형식, 브라우저 처리 및 이미 전달된 데이터에 따라 로딩 중, 부분 표시 또는 정상 표시가 가능하다.
 - 재확인 결과: 답변 대기. 완료 처리하지 않음.
 - 근거: [RFC 9113 §2](https://www.rfc-editor.org/rfc/rfc9113#section-2), [RFC 9000 §2.2](https://www.rfc-editor.org/rfc/rfc9000#section-2.2), [RFC 9000 스트림 손실 설명](https://www.rfc-editor.org/rfc/rfc9000#section-13), [12월 16일 세션](../../.study/sessions/2026-12-16-http.md), [12월 17일 세션](../../.study/sessions/2026-12-17-http.md)
