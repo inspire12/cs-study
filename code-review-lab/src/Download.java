@@ -3,6 +3,7 @@ import java.util.zip.*;
 
 class Download implements Lab.Scenario {
     public long run(boolean fixed) throws IOException {
+        System.out.println("[조건] 8 MiB를 전송합니다. 한 번에 쓰는 크기와 전송 전후 체크섬을 확인합니다.");
         var source = new byte[8 * 1024 * 1024];
         new java.util.Random(42).nextBytes(source);
         var expected = new CRC32();
@@ -23,7 +24,7 @@ class Download implements Lab.Scenario {
             }
             if (expected.getValue() != out.getChecksum().getValue()) throw new AssertionError();
         }
-        System.out.printf("최대 쓰기 단위=%d bytes, 내용 검사 통과%n", peak);
+        System.out.printf("[결과] 최대 쓰기 단위=%d bytes, 내용 검사 통과%n", peak);
         return Math.max(0, peak - 8192);
     }
 }

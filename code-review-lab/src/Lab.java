@@ -26,7 +26,7 @@ public class Lab {
             for (boolean fixed : new boolean[]{false, true}) {
                 if (fixed && mode.equals("check")) continue;
                 if (mode.equals(fixed ? "review" : "fixed")) continue;
-                System.out.print(fixed ? "  fixed   " : "  review  ");
+                System.out.println(fixed ? "[fixed] 참고 구현" : "[review] 리뷰 대상");
                 long excess = lesson.run(fixed);
                 if (mode.equals("check") && excess != 0)
                     throw new AssertionError("요구사항 미충족 " + lesson.getClass().getSimpleName());
